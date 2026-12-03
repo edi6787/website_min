@@ -24,22 +24,37 @@
     }
   </style>
   <script>
-    // 1. 글자색 변경 (red)
+    // 각 버튼은 다시 누르면 원래대로 돌아갑니다.
+    // style 값을 ""(빈 문자열)로 지우면 CSS에 적힌 원래 스타일로 돌아감
+
+    // 1. 글자색 변경 (red) ↔ 원래대로
     function changeColor() {
       var obj = document.getElementById("target");
-      obj.style.color = "red";
+      if (obj.style.color == "red") {
+        obj.style.color = "";
+      } else {
+        obj.style.color = "red";
+      }
     }
 
-    // 2. 글자 크기 변경 (32px)
+    // 2. 글자 크기 변경 (32px) ↔ 원래대로
     function changeSize() {
       var obj = document.getElementById("target");
-      obj.style.fontSize = "32px";
+      if (obj.style.fontSize == "32px") {
+        obj.style.fontSize = "";
+      } else {
+        obj.style.fontSize = "32px";
+      }
     }
 
-    // 3. 배경색 변경 (yellow)
+    // 3. 배경색 변경 (yellow) ↔ 원래대로
     function changeBackground() {
       var obj = document.getElementById("target");
-      obj.style.backgroundColor = "yellow";
+      if (obj.style.backgroundColor == "yellow") {
+        obj.style.backgroundColor = "";
+      } else {
+        obj.style.backgroundColor = "yellow";
+      }
     }
 
     // 4. 숨기기/보이기 토글
