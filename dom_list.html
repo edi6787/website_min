@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 4: 댓글 추가/삭제</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #commentList li {
+      cursor: pointer; /* 클릭 가능하다는 표시 */
+      transition: background .2s;
+    }
+    #commentList li:hover {
+      background: rgba(255, 80, 80, .12); /* 마우스 올리면 삭제 경고색 */
+    }
+    #commentList li:hover::after {
+      content: " (클릭하여 삭제)";
+      color: #ff6b6b;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    // 댓글 추가 함수
+    function addComment() {
+      // 1. prompt()로 사용자 입력 받기
+      var inputStr = prompt("추가할 댓글 내용을 입력하세요:", "오늘 수업 너무 재밌어요!");
+
+      // 취소했거나 내용이 비어 있으면 종료
+      if (inputStr == null || inputStr.trim() == "") {
+        return;
+      }
+
+      // 2. 부모 요소(ul) 찾기
+      var parent = document.getElementById("commentList");
+
+      // 3. 새로운 요소(li) 생성 및 내용 채우기
+      var newLi = document.createElement("li");
+      newLi.innerHTML = inputStr;
+
+      // 4. 클릭 시 삭제되는 이벤트 등록
+      newLi.onclick = function() {
+        var p = this.parentElement; // 부모(ul) 찾기
+        p.removeChild(this);        // 부모에서 나(this)를 삭제
+      };
+
+      // 5. 부모 요소에 갖다 붙이기
+      parent.appendChild(newLi);
+    }
+  </script>
+</head>
+<body onload="addComment()">
+<header>
+  <h1>이름: 김민석</h1>
+  <p class="subtitle">한 줄 소개: 안녕하세요 소프트웨어학과 23학번 김민석입니다.</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>댓글 추가/삭제</h2>
+  <p>댓글을 클릭하면 해당 댓글이 삭제됩니다.</p>
+  <button onclick="addComment()">+ 댓글 추가하기</button>
+
+  <h3>댓글 목록</h3>
+  <ul id="commentList"></ul>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 이름: 김민석</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
