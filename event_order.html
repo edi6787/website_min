@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 5: 스마트 피자 주문서</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 메뉴 박스 */
+    #menu_box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: .5rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item label { flex: 1; cursor: pointer; }
+    .menu-check {
+      width: 18px; height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .menu-qty { width: 80px; padding: .4rem .6rem; text-align: center; }
+    .field { margin-bottom: 1.25rem; }
+    .field > label { display: block; color: var(--muted); font-size: .85rem; margin-bottom: .35rem; }
+    #total { font-weight: 700; color: var(--accent); }
+    .actions { display: flex; gap: .75rem; }
+    .actions button { flex: 1; }
+    .actions button[type="reset"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+  </style>
+  <script>
+    /* 기능 1: 가격 계산 (총액 = Σ(가격 × 수량), 체크된 항목만) */
+    function recalc() {
+      var total = 0;
+      var checks = document.getElementsByClassName("menu-check");
+      var qtys = document.getElementsByClassName("menu-qty");
+
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) {
+          var price = parseInt(checks[i].value);
+          var quantity = parseInt(qtys[i].value);
+          if (isNaN(quantity) || quantity < 1) {
+            quantity = 1;
+          }
+          total += price * quantity;
+        }
+      }
+      document.getElementById("total").value = total;
+    }
+
+    /* 기능 2: 주소 입력 확인 (onblur) */
+    function checkAddress() {
+      var addr = document.getElementById("addr");
+      if (addr.value == "") {
+        alert("배달 받으실 주소를 반드시 입력해주세요!");
+        addr.focus();
+      }
+    }
+
+    /* 기능 3: 주문 전송 제어 (onsubmit) */
+    function validate(e) {
+      var total = parseInt(document.getElementById("total").value);
+      if (total == 0) alert("메뉴를 선택해주세요.");
+      else alert("주문 완료! 총액: " + total + "원");
+
+      e.preventDefault(); // 페이지 이동 막기 (공통)
+      return false;
+    }
+  </script>
+</head>
+<body>
+<header>
+  <h1>이름: 김민석</h1>
+  <p class="subtitle">한 줄 소개: 안녕하세요 소프트웨어학과 23학번 김민석입니다.</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>스마트 피자 주문서</h2>
+
+  <form action="#" onsubmit="return validate(event)">
+    <h3>메뉴 선택</h3>
+    <div id="menu_box">
+      <div class="menu-item">
+        <input type="checkbox" id="m1" class="menu-check" value="15000" onchange="recalc()">
+        <label for="m1">콤비네이션 피자 (15,000원)</label>
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div class="menu-item">
+        <input type="checkbox" id="m2" class="menu-check" value="12000" onchange="recalc()">
+        <label for="m2">페퍼로니 피자 (12,000원)</label>
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div class="menu-item">
+        <input type="checkbox" id="m3" class="menu-check" value="2000" onchange="recalc()">
+        <label for="m3">치즈 토핑 추가 (2,000원)</label>
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div class="menu-item">
+        <input type="checkbox" id="m4" class="menu-check" value="1500" onchange="recalc()">
+        <label for="m4">콜라 1.25L (1,500원)</label>
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="addr">배달 주소</label>
+      <input type="text" id="addr" onblur="checkAddress()" placeholder="주소를 입력하세요">
+    </div>
+
+    <div class="field">
+      <label for="total">주문 합계 (원)</label>
+      <input type="text" id="total" value="0" readonly>
+    </div>
+
+    <div class="actions">
+      <button type="submit">주문하기</button>
+      <button type="reset" onclick="setTimeout(recalc, 0)">초기화</button>
+    </div>
+  </form>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 이름: 김민석</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

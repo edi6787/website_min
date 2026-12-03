@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 6: 키보드 자동차</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 자동차가 달리는 도로 (빨간 벽 = 화면 경계) */
+    #road {
+      position: relative;   /* 자동차 좌표의 기준 */
+      height: 400px;
+      border: 5px solid red; /* 경계선 표시 */
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .02);
+    }
+    #car {
+      position: absolute; /* 절대 위치 지정 (필수) */
+      left: 100px;        /* 초기 x좌표 */
+      top: 100px;         /* 초기 y좌표 */
+      width: 80px; height: 40px;
+      background: violet;
+      border: 2px solid black;
+      border-radius: 8px;
+      color: white; font-weight: bold; text-align: center; line-height: 36px;
+    }
+    #info {
+      margin-top: 1rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: .9rem;
+      color: var(--accent);
+    }
+  </style>
+  <script>
+    var x = 100, y = 100; // 현재 좌표
+    var step = 10;        // 이동 거리
+
+    window.onload = function() {
+      var road = document.getElementById("road");
+      var car = document.getElementById("car");
+      var info = document.getElementById("info");
+
+      window.onkeydown = function(e) {
+        // 37:Left, 38:Up, 39:Right, 40:Down
+        switch (e.keyCode) {
+          case 37: x -= step; break; // 왼쪽
+          case 38: y -= step; break; // 위쪽
+          case 39: x += step; break; // 오른쪽
+          case 40: y += step; break; // 아래쪽
+          default: return;           // 방향키가 아니면 무시
+        }
+        e.preventDefault(); // 방향키의 기본 동작(스크롤) 취소
+
+        // 화면 이탈 방지: 벽(도로) 안쪽으로 좌표 제한
+        var maxX = road.clientWidth - car.offsetWidth;
+        var maxY = road.clientHeight - car.offsetHeight;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x > maxX) x = maxX;
+        if (y > maxY) y = maxY;
+
+        // 변경된 좌표를 자동차(DOM)에 반영
+        car.style.left = x + "px";
+        car.style.top = y + "px";
+
+        info.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
+      };
+    };
+  </script>
+</head>
+<body>
+<header>
+  <h1>이름: 김민석</h1>
+  <p class="subtitle">한 줄 소개: 안녕하세요 소프트웨어학과 23학번 김민석입니다.</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>키보드 자동차</h2>
+  <p>방향키(←, ↑, →, ↓)를 눌러 운전해보세요. 빨간 벽 밖으로는 나갈 수 없습니다.</p>
+  <div id="road">
+    <div id="car">Car</div>
+  </div>
+  <div id="info">현재 좌표 (x, y) = (100, 100)</div>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 이름: 김민석</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
